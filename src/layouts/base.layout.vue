@@ -112,7 +112,16 @@ const tools = computed<ToolCategory[]>(() => [
           </c-button>
         </c-tooltip>
 
-        <command-palette />
+        <div class="search-box">
+          <command-palette />
+        </div>
+
+        <nav v-if="!styleStore.isSmallScreen" class="project-links">
+          <a href="https://ip-go.com" target="_blank" rel="noopener">IP检测</a>
+          <a href="https://kjgx.168668520.xyz" target="_blank" rel="noopener">导航站</a>
+          <a href="https://www.youtube.com/@kejigongxiang" target="_blank" rel="noopener">科技共享</a>
+          <a href="https://kjgx668.blogspot.com" target="_blank" rel="noopener">博客</a>
+        </nav>
 
         <locale-selector v-if="!styleStore.isSmallScreen" />
 
@@ -151,6 +160,32 @@ const tools = computed<ToolCategory[]>(() => [
 //     background-position: 0 0, @position @position;
 //     background-size: @size @size;
 // }
+
+
+.search-box {
+  flex: 0 1 420px;
+  min-width: 180px;
+}
+
+.project-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+
+  a {
+    padding: 6px 10px;
+    border-radius: 999px;
+    color: inherit;
+    font-size: 15px;
+    text-decoration: none;
+
+    &:hover {
+      background: rgba(24, 160, 88, 0.12);
+      color: #18a058;
+    }
+  }
+}
 
 .support-button {
   background: rgb(37, 99, 108);
