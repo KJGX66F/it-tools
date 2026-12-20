@@ -22,16 +22,16 @@ home:
     githubRepository: 'GitHub 仓库'
     twitterX: 'Twitter 账号'
     twitterXAccount: '科技共享'
-    about: '关于开源工具箱'
+    about: '关于 IT 工具'
     aboutLabel: '关于'
     darkMode: '深色模式'
     lightMode: '浅色模式'
     mode: '颜色模式'
 about:
   content: >
-    # 关于开源工具箱
+    # 关于 IT 工具
 
-    开源工具箱基于开源项目 IT-Tools 部署，IT-Tools 由 [Corentin Thomasset](https://corentin.tech?utm_source=it-tools&utm_medium=about) 用 ❤ 开发，汇集了对开发人员和 IT 从业者有用的工具。如果对您有帮助，请将其分享给您的朋友，并且添加到收藏夹中！
+    IT 工具基于开源项目 IT-Tools 部署，IT-Tools 由 [Corentin Thomasset](https://corentin.tech?utm_source=it-tools&utm_medium=about) 用 ❤ 开发，汇集了对开发人员和 IT 从业者有用的工具。如果对您有帮助，请将其分享给您的朋友，并且添加到收藏夹中！
 
     本站永久免费、不用注册，手机电脑都能用。觉得有用，欢迎关注 [科技共享](https://www.youtube.com/@kejigongxiang)，也看看我们的 [IP 检测](https://ip-go.com) 和 [导航站](https://kjgx.168668520.xyz)。原项目 IT-Tools 采用 GPL-3.0 许可证开源，本站代码同样公开在 GitHub。
 
