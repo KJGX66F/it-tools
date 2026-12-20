@@ -52,6 +52,10 @@ about:
 
     如果您发现了 Bug，或者某些功能未能按预期工作，请在 GitHub 仓库的 [issues](https://github.com/KJGX66F/it-tools/issues) 中提交错误报告。
 
+    ## 隐私政策
+
+    工具在浏览器本地运行，输入内容不上传。访问日志、本地存储和广告 Cookie 的说明见[隐私政策](/privacy/)。
+
 404:
   notFound: '404 页面不存在'
   sorry: '抱歉，该页面似乎不存在'
