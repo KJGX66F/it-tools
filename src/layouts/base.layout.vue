@@ -55,6 +55,13 @@ const tools = computed<ToolCategory[]>(() => [
           <div flex justify-center>
             <NavbarButtons />
           </div>
+
+          <nav class="project-links-mobile">
+            <a href="https://ip-go.com" target="_blank" rel="noopener"><NIcon size="24" :component="Gauge" /><span>IP检测</span></a>
+            <a href="https://kjgx.168668520.xyz" target="_blank" rel="noopener"><NIcon size="24" :component="Compass" /><span>导航站</span></a>
+            <a href="https://www.youtube.com/@kejigongxiang" target="_blank" rel="noopener"><NIcon size="24" :component="BrandYoutube" /><span>科技共享</span></a>
+            <a href="https://kjgx668.blogspot.com" target="_blank" rel="noopener"><NIcon size="24" :component="Notebook" /><span>博客</span></a>
+          </nav>
         </div>
 
         <CollapsibleToolMenu :tools-by-category="tools" />
@@ -260,5 +267,21 @@ const tools = computed<ToolCategory[]>(() => [
       padding: 0 8px;
     }
   }
+}
+
+.project-links-mobile {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  padding: 10px 0 4px;
+}
+.project-links-mobile a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: inherit;
+  text-decoration: none;
+  font-size: 12px;
 }
 </style>
