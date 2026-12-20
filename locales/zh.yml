@@ -195,7 +195,7 @@ tools:
 
   toml-to-yaml:
     title: TOML 到 YAML
-    description: Parse and convert TOML to YAML.
+    description: 解析 TOML 并转换成 YAML。
 
   math-evaluator:
     title: 数学计算器
@@ -395,3 +395,35 @@ tools:
   text-to-binary:
     title: 文本到 ASCII 二进制
     description: 将文本转换为其 ASCII 二进制表示形式，反之亦然。
+
+  ascii-text-drawer:
+    title: ASCII 艺术字生成器
+    description: 用多种字体和样式生成 ASCII 艺术字。
+
+  email-normalizer:
+    title: 邮箱地址规范化
+    description: 把邮箱地址规范成统一格式，方便对比、去重和清洗数据。
+
+  json-to-xml:
+    title: JSON 转 XML
+    description: 把 JSON 转换成 XML。
+
+  markdown-to-html:
+    title: Markdown 转 HTML
+    description: 把 Markdown 转换成 HTML，还能打印成 PDF。
+
+  regex-memo:
+    title: 正则表达式备忘录
+    description: JavaScript 正则表达式速查表。
+
+  regex-tester:
+    title: 正则表达式测试器
+    description: 用示例文本测试你的正则表达式。
+
+  safelink-decoder:
+    title: Outlook 安全链接解码器
+    description: 解码 Outlook SafeLink 安全链接，还原真实网址。
+
+  xml-to-json:
+    title: XML 转 JSON
+    description: 把 XML 转换成 JSON。
