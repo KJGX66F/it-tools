@@ -35,6 +35,13 @@ about:
 
     IT-Tools 永久免费且开源（GPL-3.0 许可证），但需要资金用于托管和续订域名。如果您想支持我的工作，并鼓励我添加更多工具，请考虑通过 [赞助我](https://www.buymeacoffee.com/cthmsst) 进行支持。
 
+    ## 工具指南
+
+    - [Base64 是什么](/guide/base64/)
+    - [UUID 是什么](/guide/uuid/)
+    - [强密码和 Token 怎么生成](/guide/token/)
+    - [二维码生成教程](/guide/qrcode/)
+
     ## 技术
 
     IT-Tools 采用 Vue.js（Vue 3）和 Naive UI 组件库开发，并由 Vercel 托管和持续部署。某些工具使用了第三方开源库，您可以在仓库的 [package.json](https://github.com/CorentinTh/it-tools/blob/main/package.json) 文件中找到完整的列表。
