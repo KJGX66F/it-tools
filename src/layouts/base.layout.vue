@@ -2,7 +2,7 @@
 import { NIcon, useThemeVars } from 'naive-ui';
 
 import { RouterLink } from 'vue-router';
-import { Heart, Home2, Menu2 } from '@vicons/tabler';
+import { Article, BrandYoutube, Compass, Gauge, Heart, Home2, Menu2 } from '@vicons/tabler';
 
 import { storeToRefs } from 'pinia';
 import HeroGradient from '../assets/hero-gradient.svg?component';
@@ -117,10 +117,18 @@ const tools = computed<ToolCategory[]>(() => [
         </div>
 
         <nav v-if="!styleStore.isSmallScreen" class="project-links">
-          <a href="https://ip-go.com" target="_blank" rel="noopener">IP检测</a>
-          <a href="https://kjgx.168668520.xyz" target="_blank" rel="noopener">导航站</a>
-          <a href="https://www.youtube.com/@kejigongxiang" target="_blank" rel="noopener">科技共享</a>
-          <a href="https://kjgx668.blogspot.com" target="_blank" rel="noopener">博客</a>
+          <c-tooltip tooltip="IP检测" position="bottom">
+            <a href="https://ip-go.com" target="_blank" rel="noopener" aria-label="IP检测"><NIcon size="25" :component="Gauge" /></a>
+          </c-tooltip>
+          <c-tooltip tooltip="导航站" position="bottom">
+            <a href="https://kjgx.168668520.xyz" target="_blank" rel="noopener" aria-label="导航站"><NIcon size="25" :component="Compass" /></a>
+          </c-tooltip>
+          <c-tooltip tooltip="科技共享" position="bottom">
+            <a href="https://www.youtube.com/@kejigongxiang" target="_blank" rel="noopener" aria-label="科技共享"><NIcon size="25" :component="BrandYoutube" /></a>
+          </c-tooltip>
+          <c-tooltip tooltip="博客" position="bottom">
+            <a href="https://kjgx668.blogspot.com" target="_blank" rel="noopener" aria-label="博客"><NIcon size="25" :component="Article" /></a>
+          </c-tooltip>
         </nav>
 
         <locale-selector v-if="!styleStore.isSmallScreen" />
@@ -174,7 +182,8 @@ const tools = computed<ToolCategory[]>(() => [
   white-space: nowrap;
 
   a {
-    padding: 6px 10px;
+    display: inline-flex;
+    padding: 8px;
     border-radius: 999px;
     color: inherit;
     font-size: 15px;
