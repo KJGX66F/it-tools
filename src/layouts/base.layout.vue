@@ -140,9 +140,7 @@ const tools = computed<ToolCategory[]>(() => [
         <c-tooltip position="bottom" :tooltip="$t('home.support')">
           <c-button
             round
-            href="https://www.youtube.com/@kejigongxiang"
-            rel="noopener"
-            target="_blank"
+            href="/sponsor/"
             class="support-button"
             :bordered="false"
             @click="() => tracker.trackEvent({ eventName: 'Support button clicked' })"
