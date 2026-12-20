@@ -45,6 +45,8 @@ hr{border:none;border-top:1px solid #edf0ee;margin:18px 0}
 .foot{text-align:center;color:#8a968f;font-size:13px;margin-top:22px;line-height:1.8}
 .foot a{color:#18a058;text-decoration:none}
 @media(max-width:640px){.banner{height:120px}.wrap{margin-top:-60px}}
+.sup-avatar{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;min-width:40px;border-radius:50%;flex:none;margin-right:10px}
+.supporter{align-items:center}
 </style>
 </head>
 <body>
@@ -130,9 +132,9 @@ const SUPPORTERS = [
     return;
   }
   const colors = ['#f5c99b', '#f9a8c9', '#a8c3a0', '#f2c14e', '#f4a6b7'];
-  const cup = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 3h12l-1.2 18H7.2L6 3z" fill="#fff" opacity=".92"/><path d="M5 3h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M6.6 10h10.8l-.5 7H7.1l-.5-7z" fill="#8a5a3b" opacity=".55"/></svg>';
+  const cup = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 3h12l-1.2 18H7.2L6 3z" fill="#fff" opacity=".92"/><path d="M5 3h14" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M6.6 10h10.8l-.5 7H7.1l-.5-7z" fill="#8a5a3b" opacity=".55"/></svg>';
   box.innerHTML = SUPPORTERS.map((s, i) =>
-    '<div class="supporter"><span style="display:flex;align-items:center"><span class="avatar" style="background:' + colors[i % colors.length] + '">' + cup + '</span><span><b>' + s.name + '</b> <span class="date">' + (s.date || '') + '</span>' +
+    '<div class="supporter"><span style="display:flex;align-items:center"><span class="sup-avatar" style="background:' + colors[i % colors.length] + '">' + cup + '</span><span><b>' + s.name + '</b> <span class="date">' + (s.date || '') + '</span>' +
     (s.note ? '<div class="date">' + s.note + '</div>' : '') +
     '</span></span><span class="amt">' + s.amount + ' USDT</span></div>'
   ).join('');
