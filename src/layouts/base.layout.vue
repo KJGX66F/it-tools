@@ -2,7 +2,7 @@
 import { NIcon, useThemeVars } from 'naive-ui';
 
 import { RouterLink } from 'vue-router';
-import { Article, BrandYoutube, Compass, Gauge, Heart, Home2, Menu2 } from '@vicons/tabler';
+import { BrandYoutube, Compass, Gauge, Heart, Home2, Menu2, Notebook } from '@vicons/tabler';
 
 import { storeToRefs } from 'pinia';
 import HeroGradient from '../assets/hero-gradient.svg?component';
@@ -127,7 +127,7 @@ const tools = computed<ToolCategory[]>(() => [
             <a href="https://www.youtube.com/@kejigongxiang" target="_blank" rel="noopener" aria-label="科技共享"><NIcon size="25" :component="BrandYoutube" /></a>
           </c-tooltip>
           <c-tooltip tooltip="博客" position="bottom">
-            <a href="https://kjgx668.blogspot.com" target="_blank" rel="noopener" aria-label="博客"><NIcon size="25" :component="Article" /></a>
+            <a href="https://kjgx668.blogspot.com" target="_blank" rel="noopener" aria-label="博客"><NIcon size="25" :component="Notebook" /></a>
           </c-tooltip>
         </nav>
 
