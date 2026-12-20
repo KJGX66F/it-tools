@@ -114,28 +114,21 @@ document.getElementById('copyBtn').addEventListener('click', async function () {
   }
   setTimeout(() => { this.textContent = '复制地址支持'; }, 2500);
 });
-(async function loadSupporters() {
+// 支持者名单（手动维护：站长确认是赞助的才往这里加一行）
+// 格式：{ name: '名字或打码地址', amount: 10, date: '2026-12-20', note: '留言可选' }
+const SUPPORTERS = [
+];
+(function renderSupporters() {
   const box = document.getElementById('supporters');
-  try {
-    const url = 'https://api.trongrid.io/v1/accounts/' + USDT_ADDRESS + '/transactions/trc20?limit=20&contract_address=TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t';
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(res.status);
-    const json = await res.json();
-    const incoming = (json.data || []).filter(tx => tx.to === USDT_ADDRESS);
-    if (!incoming.length) {
-      box.innerHTML = '<div class="empty">还没有支持者，来当第一个 ☕</div>';
-      return;
-    }
-    box.innerHTML = incoming.slice(0, 10).map(tx => {
-      const from = tx.from || '';
-      const masked = from.slice(0, 4) + '…' + from.slice(-4);
-      const amt = (Number(tx.value) / 1e6).toLocaleString(undefined, { maximumFractionDigits: 2 });
-      const date = new Date(tx.block_timestamp).toLocaleDateString('zh-CN');
-      return '<div class="supporter"><span>☕ <b>' + masked + '</b> <span class="date">' + date + '</span></span><span class="amt">' + amt + ' USDT</span></div>';
-    }).join('');
-  } catch (e) {
-    box.innerHTML = '<div class="empty">暂时读不到记录</div>';
+  if (!SUPPORTERS.length) {
+    box.innerHTML = '<div class="empty">还没有支持者，来当第一个 ☕</div>';
+    return;
   }
+  box.innerHTML = SUPPORTERS.map(s =>
+    '<div class="supporter"><span>☕ <b>' + s.name + '</b> <span class="date">' + (s.date || '') + '</span>' +
+    (s.note ? '<div class="date">' + s.note + '</div>' : '') +
+    '</span><span class="amt">' + s.amount + ' USDT</span></div>'
+  ).join('');
 })();
 </script>
 </body>
