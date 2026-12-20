@@ -1,4 +1,10 @@
 /* TEAM */
-Developer: Corentin Thomasset
-Site: https://github.com/CorentinTh
-Twitter: @cthmsst
+  科技共享
+  Site: https://99688988.xyz
+  YouTube: https://www.youtube.com/@kejigongxiang
+
+/* THANKS */
+  基于开源项目 IT-Tools（GPL-3.0）部署，感谢原作者 Corentin Thomasset
+
+/* SITE */
+  IT 工具：86 个免费在线工具，手机电脑都能用
