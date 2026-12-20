@@ -131,3 +131,33 @@ Contributor graph is generated using [contrib.rocks](https://contrib.rocks/previ
 ## License
 
 This project is under the [GNU GPLv3](LICENSE).
+
+## 赞助页维护教程
+
+赞助页在 https://99688988.xyz/sponsor/ ，文件是 `public/sponsor/index.html`。
+
+### 换 USDT 地址
+
+1. 打开 https://github.com/KJGX66F/it-tools/blob/main/public/sponsor/index.html
+2. 点右上角铅笔图标（Edit）进入编辑
+3. 找到 `USDT_ADDRESS` 那一行，把引号里的地址换成新地址（二维码会自动跟着变）
+4. 拉到最下面点绿色按钮 Commit changes 提交，等几分钟网站自动更新
+
+### 加支持者
+
+支持者名单在同一个文件的 `SUPPORTERS` 方括号里，一行一个，照格式加：
+
+```js
+const SUPPORTERS = [
+  { name: '小明', amount: 10, date: '2026-12-20', note: '工具很好用' },
+];
+```
+
+- `name`：名字或打码地址
+- `amount`：USDT 金额
+- `date`：日期
+- `note`：留言，可写可不写
+- 每行最后别忘逗号
+
+注意：只改引号里的内容，别删逗号和方括号。名单只加站长确认是赞助的记录，不要把商业转账写进来。
+
