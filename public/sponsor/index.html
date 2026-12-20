@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>赞助科技共享 | IT 工具</title>
+<meta name="description" content="IT 工具永久免费、不用注册。如果对你有帮助，欢迎用 USDT（TRC20）赞助科技共享，支持用来续域名和服务器。">
+<link rel="canonical" href="https://99688988.xyz/sponsor/">
+<meta property="og:title" content="赞助科技共享 | IT 工具">
+<meta property="og:description" content="免费工具永久免费不用注册，欢迎用 USDT 支持科技共享。">
+<meta property="og:url" content="https://99688988.xyz/sponsor/">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4f6f5;color:#1f2937}
+.banner{background:linear-gradient(135deg,#18a058,#0e7a43);height:150px}
+.wrap{max-width:860px;margin:-70px auto 40px;padding:0 16px}
+.head{text-align:center;color:#fff;margin-bottom:22px}
+.avatar{width:92px;height:92px;border-radius:50%;background:#fff;color:#18a058;font-size:40px;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto;border:4px solid #fff;box-shadow:0 4px 16px rgba(0,0,0,.18)}
+.head h1{font-size:24px;margin-top:12px;color:#123}
+.head p{color:#5b6b62;font-size:14px;margin-top:4px}
+.cols{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.card{flex:1 1 320px;background:#fff;border:1px solid #e5e9e7;border-radius:16px;padding:22px}
+.card h2{font-size:16px;margin-bottom:6px}
+.sub{color:#8a968f;font-size:13px}
+.about{font-size:14px;line-height:1.8;margin:14px 0}
+.links{font-size:13px}
+.links a{color:#18a058;text-decoration:none;margin-right:12px}
+hr{border:none;border-top:1px solid #edf0ee;margin:18px 0}
+.supporter{display:flex;justify-content:space-between;font-size:13px;padding:9px 0;border-bottom:1px dashed #edf0ee}
+.supporter b{font-family:monospace;font-weight:600}
+.supporter .amt{color:#18a058;font-weight:700}
+.supporter .date{color:#9aa79f;font-size:12px}
+.empty{color:#8a968f;font-size:13px;padding:10px 0}
+.amounts{display:flex;gap:8px;margin-top:14px}
+.amounts button{flex:1;padding:12px 0;border-radius:12px;border:2px solid #e5e9e7;background:#fff;font-size:15px;cursor:pointer;color:#1f2937}
+.amounts button.on{border-color:#18a058;background:rgba(24,160,88,.1);font-weight:700}
+.hint{color:#8a968f;font-size:12px;text-align:center;margin-top:8px}
+.qr{display:flex;justify-content:center;margin:18px 0 10px;min-height:180px;align-items:center}
+.badge{text-align:center}
+.badge span{background:#26a17b;color:#fff;border-radius:999px;padding:4px 14px;font-size:12px;font-weight:600}
+.addr{background:#f7f9f8;border:1px solid #e5e9e7;border-radius:10px;padding:12px;font-family:monospace;font-size:13px;word-break:break-all;text-align:center;margin-top:14px}
+.copy{width:100%;margin-top:14px;background:#18a058;color:#fff;border:none;border-radius:12px;padding:15px;font-size:16px;font-weight:700;cursor:pointer}
+.copy:active{background:#0e7a43}
+.warn{color:#d97706;font-size:12.5px;margin-top:14px;line-height:1.7;text-align:center}
+.foot{text-align:center;color:#8a968f;font-size:13px;margin-top:22px;line-height:1.8}
+.foot a{color:#18a058;text-decoration:none}
+@media(max-width:640px){.banner{height:120px}.wrap{margin-top:-60px}}
+</style>
+</head>
+<body>
+<div class="banner"></div>
+<div class="wrap">
+  <div class="head">
+    <div class="avatar">科</div>
+    <h1>科技共享</h1>
+    <p>免费工具和教程，手机电脑都能用</p>
+  </div>
+  <div class="cols">
+    <div class="card">
+      <h2>关于 科技共享</h2>
+      <div class="sub">免费工具 · 教程 · 开源</div>
+      <p class="about">我做免费在线工具和纯小白教程：IT 工具 86 个、IP 检测、导航站，全部永久免费、不用注册，手机电脑都能用。觉得有帮助，欢迎支持一下，钱用来续域名和服务器。</p>
+      <div class="links">
+        <a href="https://www.youtube.com/@kejigongxiang" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://github.com/KJGX66F" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://ip-go.com" target="_blank" rel="noopener">IP检测</a>
+        <a href="https://kjgx.168668520.xyz" target="_blank" rel="noopener">导航站</a>
+      </div>
+      <hr>
+      <h2>近期支持者</h2>
+      <div id="supporters"><div class="empty">正在读取链上记录…</div></div>
+    </div>
+    <div class="card">
+      <h2>请科技共享喝杯咖啡 ☕</h2>
+      <div class="amounts" id="amounts">
+        <button data-n="5">5</button>
+        <button data-n="10" class="on">10</button>
+        <button data-n="20">20</button>
+        <button data-n="50">50</button>
+      </div>
+      <div class="hint" id="amtHint">支持金额：10 USDT（也可以任意金额）</div>
+      <div class="qr" id="qr"></div>
+      <div class="badge"><span>USDT · TRC20 波场链</span></div>
+      <div class="addr" id="addrText"></div>
+      <button class="copy" id="copyBtn">复制地址支持</button>
+      <div class="warn">转账网络请选 TRC20，最小 1 USDT。<br>选错链资产可能找不回，转账前请核对地址。</div>
+    </div>
+  </div>
+  <div class="foot">工具永久免费、不用注册。不方便转账也没关系，<a href="https://www.youtube.com/@kejigongxiang">关注频道</a>就是支持。<br><a href="/">返回 IT 工具</a> · <a href="/privacy/">隐私政策</a></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ===== 换地址改这一行 =====
+const USDT_ADDRESS = 'TZFP91VLCynMqn1Hc5Wgfo1f2wPrkZc4Bh';
+// ==========================
+document.getElementById('addrText').textContent = USDT_ADDRESS;
+try {
+  new QRCode(document.getElementById('qr'), { text: USDT_ADDRESS, width: 180, height: 180 });
+} catch (e) {
+  document.getElementById('qr').textContent = USDT_ADDRESS;
+}
+document.getElementById('amounts').addEventListener('click', function (e) {
+  const b = e.target.closest('button'); if (!b) return;
+  this.querySelectorAll('button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById('amtHint').textContent = '支持金额：' + b.dataset.n + ' USDT（也可以任意金额）';
+});
+document.getElementById('copyBtn').addEventListener('click', async function () {
+  try {
+    await navigator.clipboard.writeText(USDT_ADDRESS);
+    this.textContent = '已复制，去钱包转账吧';
+  } catch (e) {
+    this.textContent = '复制失败，请长按地址手动复制';
+  }
+  setTimeout(() => { this.textContent = '复制地址支持'; }, 2500);
+});
+(async function loadSupporters() {
+  const box = document.getElementById('supporters');
+  try {
+    const url = 'https://api.trongrid.io/v1/accounts/' + USDT_ADDRESS + '/transactions/trc20?limit=20&contract_address=TR7NHqjeKQxGTCi8q8ZY4pL8otSzgjLj6t';
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(res.status);
+    const json = await res.json();
+    const incoming = (json.data || []).filter(tx => tx.to === USDT_ADDRESS);
+    if (!incoming.length) {
+      box.innerHTML = '<div class="empty">还没有支持者，来当第一个 ☕</div>';
+      return;
+    }
+    box.innerHTML = incoming.slice(0, 10).map(tx => {
+      const from = tx.from || '';
+      const masked = from.slice(0, 4) + '…' + from.slice(-4);
+      const amt = (Number(tx.value) / 1e6).toLocaleString(undefined, { maximumFractionDigits: 2 });
+      const date = new Date(tx.block_timestamp).toLocaleDateString('zh-CN');
+      return '<div class="supporter"><span>☕ <b>' + masked + '</b> <span class="date">' + date + '</span></span><span class="amt">' + amt + ' USDT</span></div>';
+    }).join('');
+  } catch (e) {
+    box.innerHTML = '<div class="empty">暂时读不到记录</div>';
+  }
+})();
+</script>
+</body>
+</html>
