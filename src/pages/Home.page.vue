@@ -10,7 +10,7 @@ import { config } from '@/config';
 
 const toolStore = useToolStore();
 
-useHead({ title: '开源工具箱_免费在线工具不用注册手机电脑都能用' });
+useHead({ title: 'IT 工具_免费在线工具不用注册手机电脑都能用' });
 const { t } = useI18n();
 
 const favoriteTools = computed(() => toolStore.favoriteTools);
