@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64是什么_Base64编码解码教程中文乱码怎么办 | 开源工具箱</title>
+<meta name="description" content="Base64 是什么、怎么编码解码、中文为什么乱码、URL 安全模式和等号补位是什么意思，一篇讲清，附免费在线 Base64 编码解码工具，不用注册。">
+<link rel="canonical" href="https://99688988.xyz/guide/base64/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Base64是什么_Base64编码解码教程中文乱码怎么办 | 开源工具箱">
+<meta property="og:description" content="Base64 是什么、怎么编码解码、中文为什么乱码、URL 安全模式和等号补位是什么意思，一篇讲清，附免费在线 Base64 编码解码工具，不用注册。">
+<meta property="og:url" content="https://99688988.xyz/guide/base64/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#1f2937;background:#f8fafc;line-height:1.85}
+header{background:#fff;border-bottom:3px solid #18a058;padding:16px 20px}header a{color:#18a058;font-weight:800;font-size:22px;text-decoration:none}header span{color:#64748b;font-size:14px;margin-left:10px}
+main{max-width:860px;margin:0 auto;padding:28px 18px 40px}h1{font-size:30px;line-height:1.4;margin:8px 0 14px}h2{font-size:22px;margin:28px 0 8px;color:#166534}h3{font-size:17px;margin:18px 0 4px}
+.lead{font-size:17px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:16px 18px}
+.card{background:#fff;border-radius:14px;padding:20px 22px;margin-top:18px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px}
+code{background:#f1f5f9;padding:2px 6px;border-radius:6px;word-break:break-all}
+.btn{display:inline-block;background:#18a058;color:#fff!important;text-decoration:none;font-weight:700;font-size:17px;padding:13px 26px;border-radius:12px;margin:14px 8px 6px 0}
+.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
+.guides a{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:14px;color:#166534;text-decoration:none;font-weight:700}
+footer{text-align:center;color:#64748b;padding:24px 16px 40px;line-height:2}footer a{color:#18a058}
+@media(max-width:640px){h1{font-size:24px}main{padding:20px 14px 32px}}
+</style>
+</head>
+<body>
+<header><a href="/">开源工具箱</a><span>免费在线工具，手机电脑都能用</span></header>
+<main>
+<h1>Base64 是什么？编码解码怎么用？</h1>
+<p class="lead">Base64 是一种把任意内容转换成 64 个常见字符的编码方式，常见于配置文件、订阅链接和接口传参。它不是加密，任何人都能解码还原，所以不能拿它藏密码。中文要先按 UTF-8 转成字节再编码，工具选对就不会乱码。</p>
+<div class="card">
+<h2>Base64 的原理，一句话说清</h2>
+<p>电脑里的数据本质是字节，字节里有很多没法直接显示、也容易在传输中被改坏的数值。Base64 的办法是每 3 个字节一组，重新切成 4 组 6 位的数字，再对照一张 64 个字符的表，换成 A 到 Z、a 到 z、0 到 9，再加上加号和斜杠。这样不管原文是什么，编码后都是干干净净的普通字符，放进配置文件、网址参数、JSON 数据里都不会出问题。代价是长度会变长，大约比原文多出三分之一，这是正常现象，不是出错。</p>
+<h2>中文编码为什么要看 UTF-8</h2>
+<p>英文字母一个字符就是一个字节，中文一个字通常是三个字节。如果编码工具没有先把中文按 UTF-8 转成字节，或者解码时用了别的字符集，解出来的就是一堆乱码。所以处理中文 Base64 时，编码和解码两边必须都用 UTF-8。本站的 Base64 工具默认按 UTF-8 处理，中文和表情符号都能正确来回转换，你粘贴进去就能用，不用自己设置。</p>
+<h2>结尾的等号和 URL 安全模式</h2>
+<p>编码后结尾经常带一个或两个等号，那是补位用的：原文长度凑不齐 3 的倍数时，用等号把最后一组补满。复制 Base64 字符串时等号不能漏，漏了可能解不出来。还有一种 URL 安全模式，把加号换成减号、斜杠换成下划线，并去掉结尾等号，因为加号和斜杠放进网址里容易被误解。如果你要把编码结果放进链接或 Token 里，就勾选 URL 安全模式再复制；解码时也要勾上同样的模式。</p>
+<div class="warn"><b>先说清：Base64 不是加密。</b>它只是换一种写法，没有密钥，任何人粘贴到解码工具里就能还原原文。千万不要用它藏密码、身份证号这类重要信息，那等于明文。</div>
+<h2>什么时候会用到 Base64</h2>
+<p>最常见的是订阅链接和配置文件，一长串看不懂的字符多半就是 Base64；接口传参时把图片或文件转成 Base64 字符串塞进 JSON；邮件附件的传输编码用的也是它。遇到一长串由字母数字组成、结尾可能带等号的字符串，想知道里面写了什么，粘贴到解码工具里立刻就能看到。</p>
+</div>
+<div class="card"><h2>常见问题</h2><h3>解码出来是乱码怎么办？</h3><p>多半是原文不是按 UTF-8 编码的，或者复制时少了字符。先检查结尾等号有没有漏，再完整复制一次；还乱码就说明源头用的不是 UTF-8，需要问提供方。</p>
+<h3>Base64 能当密码保护吗？</h3><p>不能。它没有密钥，谁都能解码还原，只能用来传输和存放，不能用来保密。</p>
+<h3>手机上能编码解码吗？</h3><p>能，工具页面自动适配手机，粘贴复制都一样，内容只在浏览器本地处理，不上传。</p>
+<p><a class="btn" href="/base64-string-converter">去用 Base64 编码解码工具</a></p></div>
+<div class="card"><h2>其他工具指南</h2><div class="guides"><a href="/guide/uuid/">UUID 是什么</a>
+<a href="/guide/token/">强密码和 Token 怎么生成</a>
+<a href="/guide/qrcode/">二维码生成教程</a></div></div>
+</main>
+<footer><a href="/">开源工具箱首页</a> · <a href="https://ip-go.com">IP纯净度检测</a> · <a href="https://kjgx.168668520.xyz">科技共享导航</a> · <a href="https://www.youtube.com/@kejigongxiang">YouTube 科技共享</a><br>基于开源项目 IT-Tools（GPL-3.0）部署</footer>
+</body>
+</html>
