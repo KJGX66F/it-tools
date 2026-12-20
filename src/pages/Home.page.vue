@@ -35,7 +35,7 @@ function onUpdateFavoriteTools() {
           >GitHub</a>
           {{ $t('home.follow.p2') }}
           <a
-            href="https://x.com/ittoolsdottech"
+            href="https://www.youtube.com/@kejigongxiang"
             rel="noopener"
             target="_blank"
             :aria-label="$t('home.follow.twitterXAccount')"
