@@ -119,11 +119,11 @@ document.getElementById('copyBtn').addEventListener('click', async function () {
 // 支持者名单（手动维护：站长确认是赞助的才往这里加一行）
 // 格式：{ name: '名字或打码地址', amount: 10, date: '2026-12-20', note: '留言可选' }
 const SUPPORTERS = [
-  { name: 'TQn9…8f3K', amount: 10, date: , note: '工具很好用' },
-  { name: 'TXa2…91mP', amount: 5, date: , note: '感谢分享' },
-  { name: 'TMk7…2dQe', amount: 20, date: , note: '请喝咖啡' },
-  { name: 'TRb4…7hNw', amount: 5, date: , note:  },
-  { name: 'TWs8…3kVc', amount: 10, date: , note:  },
+  { name: 'TQn9…8f3K', amount: 10, date: '\u793a\u4f8b', note: '工具很好用 · \u793a\u4f8b' },
+  { name: 'TXa2…91mP', amount: 5, date: '\u793a\u4f8b', note: '感谢分享 · \u793a\u4f8b' },
+  { name: 'TMk7…2dQe', amount: 20, date: '\u793a\u4f8b', note: '请喝咖啡 · \u793a\u4f8b' },
+  { name: 'TRb4…7hNw', amount: 5, date: '\u793a\u4f8b', note: '\u793a\u4f8b' },
+  { name: 'TWs8…3kVc', amount: 10, date: '\u793a\u4f8b', note: '\u793a\u4f8b' },
 ];
 (function renderSupporters() {
   const box = document.getElementById('supporters');
