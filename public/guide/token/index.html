@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>强密码和Token怎么生成_随机密钥长度多少安全 | 开源工具箱</title>
+<meta name="description" content="强密码和 Token 应该多长、字符集怎么选、为什么不能重复用、本地生成有什么好处，一篇讲清，附免费随机密钥生成器，不用注册不上传。">
+<link rel="canonical" href="https://99688988.xyz/guide/token/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="强密码和Token怎么生成_随机密钥长度多少安全 | 开源工具箱">
+<meta property="og:description" content="强密码和 Token 应该多长、字符集怎么选、为什么不能重复用、本地生成有什么好处，一篇讲清，附免费随机密钥生成器，不用注册不上传。">
+<meta property="og:url" content="https://99688988.xyz/guide/token/">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;color:#1f2937;background:#f8fafc;line-height:1.85}
+header{background:#fff;border-bottom:3px solid #18a058;padding:16px 20px}header a{color:#18a058;font-weight:800;font-size:22px;text-decoration:none}header span{color:#64748b;font-size:14px;margin-left:10px}
+main{max-width:860px;margin:0 auto;padding:28px 18px 40px}h1{font-size:30px;line-height:1.4;margin:8px 0 14px}h2{font-size:22px;margin:28px 0 8px;color:#166534}h3{font-size:17px;margin:18px 0 4px}
+.lead{font-size:17px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:16px 18px}
+.card{background:#fff;border-radius:14px;padding:20px 22px;margin-top:18px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:12px 14px}
+code{background:#f1f5f9;padding:2px 6px;border-radius:6px;word-break:break-all}
+.btn{display:inline-block;background:#18a058;color:#fff!important;text-decoration:none;font-weight:700;font-size:17px;padding:13px 26px;border-radius:12px;margin:14px 8px 6px 0}
+.guides{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:12px}
+.guides a{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:14px;color:#166534;text-decoration:none;font-weight:700}
+footer{text-align:center;color:#64748b;padding:24px 16px 40px;line-height:2}footer a{color:#18a058}
+@media(max-width:640px){h1{font-size:24px}main{padding:20px 14px 32px}}
+</style>
+</head>
+<body>
+<header><a href="/">开源工具箱</a><span>免费在线工具，手机电脑都能用</span></header>
+<main>
+<h1>强密码和 Token 怎么生成才安全？</h1>
+<p class="lead">安全的核心就两点：足够长、足够随机。普通账号密码至少 16 位，重要密钥和 Token 建议 32 位以上。生成要用真正的随机数，不要用生日、手机号这类能猜到的组合，也不要多个网站共用同一个密码。</p>
+<div class="card">
+<h2>长度比复杂度更重要</h2>
+<p>很多人以为密码安全靠加符号，其实长度的影响大得多。每一位多一个字符，可能的组合数量就翻很多倍，暴力破解的时间指数级增长。12 位是底线，16 位比较安心，32 位以上的随机 Token 基本不用担心被猜出来。与其纠结要不要加特殊符号，不如直接把长度拉长，再配合大小写字母和数字，强度就足够了。</p>
+<h2>字符集怎么选</h2>
+<p>字符集就是生成时能用哪些字符：小写字母 26 个，加上大写字母翻倍，再加数字和符号更多。字符集越大，同样长度下组合越多。但有些网站对符号有限制，或者复制时容易出错，这时用大小写加数字的组合就很好，长度补足即可。给程序用的 API Token 一般用字母加数字，避免符号在网址和配置文件里惹麻烦。</p>
+<h2>不要重复用，不要自己编</h2>
+<p>最大的风险不是密码不够复杂，而是同一个密码用在多个网站：一家网站数据泄露，其他账号跟着遭殃。人自己编的密码也有规律，生日、名字拼音、键盘顺序，破解程序都门清。正确做法是每个账号一个随机生成的独立密码，记不住就交给密码管理器，你只需要记住一个主密码。</p>
+<h2>为什么要在本地生成</h2>
+<p>在线生成密码最怕网站把结果偷偷传回服务器。本站的 Token 生成器用浏览器自带的加密级随机数在本地生成，内容不上传，关掉页面就没了。生成后立刻复制到密码管理器保存，不要截图发给别人，也不要存在聊天记录里。重要账号再打开两步验证，密码加验证码双保险。</p>
+</div>
+<div class="card"><h2>常见问题</h2><h3>Token 和密码有什么区别？</h3><p>密码是给人登录用的，Token 是给程序调用接口用的凭证，本质都是密钥，泄露了都要立刻作废重发。</p>
+<h3>32 位 Token 会不会太长不好用？</h3><p>Token 是复制粘贴给程序用的，不需要人记，长一点只有好处。</p>
+<h3>生成后发现记不住了怎么办？</h3><p>不要靠记。生成当下就存进密码管理器，或者写在离线的安全地方，不要存在云笔记明文里。</p>
+<p><a class="btn" href="/token-generator">去用 Token 生成器</a></p></div>
+<div class="card"><h2>其他工具指南</h2><div class="guides"><a href="/guide/base64/">Base64 是什么</a>
+<a href="/guide/uuid/">UUID 是什么</a>
+<a href="/guide/qrcode/">二维码生成教程</a></div></div>
+</main>
+<footer><a href="/">开源工具箱首页</a> · <a href="https://ip-go.com">IP纯净度检测</a> · <a href="https://kjgx.168668520.xyz">科技共享导航</a> · <a href="https://www.youtube.com/@kejigongxiang">YouTube 科技共享</a><br>基于开源项目 IT-Tools（GPL-3.0）部署</footer>
+</body>
+</html>
