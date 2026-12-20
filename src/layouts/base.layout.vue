@@ -39,7 +39,7 @@ const tools = computed<ToolCategory[]>(() => [
         <HeroGradient class="gradient" />
         <div class="text-wrapper">
           <div class="title">
-            开源工具箱
+            IT 工具
           </div>
           <div class="divider" />
           <div class="subtitle">
@@ -61,7 +61,7 @@ const tools = computed<ToolCategory[]>(() => [
 
         <div class="footer">
           <div>
-            开源工具箱
+            IT 工具
 
             <c-link target="_blank" rel="noopener" :href="`https://github.com/KJGX66F/it-tools`">
               v{{ version }}
@@ -246,7 +246,10 @@ const tools = computed<ToolCategory[]>(() => [
     }
 
     .subtitle {
-      font-size: 16px;
+      font-size: 15px;
+      line-height: 1.5;
+      white-space: pre-line;
+      padding: 0 8px;
     }
   }
 }
