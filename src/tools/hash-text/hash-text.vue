@@ -37,29 +37,29 @@ const hashText = (algo: AlgoNames, value: string) => formatWithEncoding(algos[al
 <template>
   <div>
     <c-card>
-      <c-input-text v-model:value="clearText" multiline raw-text placeholder="Your string to hash..." rows="3" autosize autofocus label="Your text to hash:" />
+      <c-input-text v-model:value="clearText" multiline raw-text placeholder="输入要计算哈希的文本…" rows="3" autosize autofocus label="要计算哈希的文本：" />
 
       <n-divider />
 
       <c-select
         v-model:value="encoding"
         mb-4
-        label="Digest encoding"
+        label="输出编码"
         :options="[
           {
-            label: 'Binary (base 2)',
+            label: '二进制（2 进制）',
             value: 'Bin',
           },
           {
-            label: 'Hexadecimal (base 16)',
+            label: '十六进制（16 进制）',
             value: 'Hex',
           },
           {
-            label: 'Base64 (base 64)',
+            label: 'Base64（64 进制）',
             value: 'Base64',
           },
           {
-            label: 'Base64url (base 64 with url safe chars)',
+            label: 'Base64url（URL 安全字符）',
             value: 'Base64url',
           },
         ]"
