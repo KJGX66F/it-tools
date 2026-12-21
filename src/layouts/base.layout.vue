@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { NIcon, useThemeVars } from 'naive-ui';
 
-import { RouterLink } from 'vue-router';
+import { RouterLink, useRoute } from 'vue-router';
 import { BrandYoutube, Compass, FileText, Gauge, Heart, Home2, Menu2, Notebook } from '@vicons/tabler';
 
 import { storeToRefs } from 'pinia';
@@ -24,6 +24,8 @@ const { tracker } = useTracker();
 const { t } = useI18n();
 
 const toolStore = useToolStore();
+const route = useRoute();
+const homePath = computed(() => (route.path === '/en' || route.path.startsWith('/en/') ? '/en' : '/'));
 const { favoriteTools, toolsByCategory } = storeToRefs(toolStore);
 
 const tools = computed<ToolCategory[]>(() => [
@@ -35,7 +37,7 @@ const tools = computed<ToolCategory[]>(() => [
 <template>
   <MenuLayout class="menu-layout" :class="{ isSmallScreen: styleStore.isSmallScreen }">
     <template #sider>
-      <RouterLink to="/" class="hero-wrapper">
+      <RouterLink :to="homePath" class="hero-wrapper">
         <HeroGradient class="gradient" />
         <div class="text-wrapper">
           <div class="title">
@@ -109,7 +111,7 @@ const tools = computed<ToolCategory[]>(() => [
         </c-button>
 
         <c-tooltip :tooltip="$t('home.home')" position="bottom">
-          <c-button to="/" circle variant="text" :aria-label="$t('home.home')">
+          <c-button :to="homePath" circle variant="text" :aria-label="$t('home.home')">
             <NIcon size="25" :component="Home2" />
           </c-button>
         </c-tooltip>
