@@ -38,7 +38,7 @@ const favoriteTools = computed(() => toolStore.favoriteTools);
 const allToolsWithPdf = computed(() => {
   const tools = [...toolStore.tools];
   const index = tools.findIndex(tool => tool.path === '/pdf-signature-checker');
-  const pdfCard = { externalPdf: true as const, name: 'PDF工具' };
+  const pdfCard = { externalPdf: true as const, name: 'PDF' };
   if (index >= 0) {
     tools.splice(index + 1, 0, pdfCard as never);
   }
@@ -116,7 +116,7 @@ function onUpdateFavoriteTools() {
         <template v-for="tool in allToolsWithPdf" :key="tool.name">
           <a
             v-if="'externalPdf' in tool"
-            href="https://pdf.99688988.xyz/zh/"
+            :href="locale === 'en' ? 'https://pdf.99688988.xyz/en/' : 'https://pdf.99688988.xyz/zh/'"
             target="_blank"
             rel="noopener"
             class="decoration-none"
@@ -133,7 +133,7 @@ function onUpdateFavoriteTools() {
                 PDF工具
               </div>
               <div class="line-clamp-2 text-neutral-500 dark:text-neutral-400">
-                合并、拆分、压缩、转换 95+ PDF 工具，文件在浏览器本地处理、不上传
+                {{ locale === 'en' ? 'Merge, split, compress and convert 132+ PDF tools, processed locally in your browser' : '合并、拆分、压缩、转换 132+ PDF 工具，文件在浏览器本地处理、不上传' }}
               </div>
             </c-card>
           </a>
