@@ -9,7 +9,8 @@ const props = withDefaults(defineProps<{ toolsByCategory?: ToolCategory[] }>(), 
 const { toolsByCategory } = toRefs(props);
 const route = useRoute();
 
-const makeLabel = (tool: Tool) => () => h(RouterLink, { to: tool.path }, { default: () => tool.name });
+const prefix = computed(() => (route.path === '/en' || route.path.startsWith('/en/') ? '/en' : ''));
+const makeLabel = (tool: Tool) => () => h(RouterLink, { to: `${prefix.value}${tool.path}` }, { default: () => tool.name });
 const makeIcon = (tool: Tool) => () => h(MenuIconItem, { tool });
 
 const collapsedCategories = useStorage<Record<string, boolean>>(
@@ -36,7 +37,7 @@ const menuOptions = computed(() =>
     tools: components.map(tool => ({
       label: makeLabel(tool),
       icon: makeIcon(tool),
-      key: tool.path,
+      key: `${prefix.value}${tool.path}`,
     })),
   })),
 );
