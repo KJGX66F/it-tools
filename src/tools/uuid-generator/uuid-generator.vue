@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { v1 as generateUuidV1, v3 as generateUuidV3, v4 as generateUuidV4, v5 as generateUuidV5, NIL as nilUuid } from 'uuid';
+const { locale } = useI18n();
+const en = computed(() => locale.value === 'en');
 import { useCopy } from '@/composable/copy';
 import { computedRefreshable } from '@/composable/computedRefreshable';
 import { withDefaultOnError } from '@/utils/defaults';
@@ -12,7 +14,7 @@ const v35Args = ref({ namespace: '6ba7b811-9dad-11d1-80b4-00c04fd430c8', name: '
 
 const validUuidRules = [
   {
-    message: '不是有效的 UUID',
+    message: locale.value === 'en' ? 'Not a valid UUID' : '不是有效的 UUID',
     validator: (value: string) => {
       if (value === nilUuid) {
         return true;
@@ -42,16 +44,16 @@ const [uuids, refreshUUIDs] = computedRefreshable(() => withDefaultOnError(() =>
     return generator(index);
   }).join('\n'), ''));
 
-const { copy } = useCopy({ source: uuids, text: 'UUID 已复制到剪贴板' });
+const { copy } = useCopy({ source: uuids, text: locale.value === 'en' ? 'UUID copied to clipboard' : 'UUID 已复制到剪贴板' });
 </script>
 
 <template>
   <div>
-    <c-buttons-select v-model:value="version" :options="versions" label="UUID 版本" label-width="100px" mb-2 />
+    <c-buttons-select v-model:value="version" :options="versions" :label="en ? 'UUID version' : 'UUID 版本'" label-width="100px" mb-2 />
 
     <div mb-2 flex items-center>
-      <span w-100px>数量 </span>
-      <n-input-number v-model:value="count" flex-1 :min="1" :max="50" placeholder="生成数量" />
+      <span w-100px>{{ en ? 'Count' : '数量' }} </span>
+      <n-input-number v-model:value="count" flex-1 :min="1" :max="50" :placeholder="en ? 'How many' : '生成数量'" />
     </div>
 
     <div v-if="version === 'v3' || version === 'v5'">
@@ -64,7 +66,7 @@ const { copy } = useCopy({ source: uuids, text: 'UUID 已复制到剪贴板' });
             OID: '6ba7b812-9dad-11d1-80b4-00c04fd430c8',
             X500: '6ba7b814-9dad-11d1-80b4-00c04fd430c8',
           }"
-          label="命名空间"
+          :label="en ? 'Namespace' : '命名空间'"
           label-width="100px"
           mb-2
         />
@@ -72,7 +74,7 @@ const { copy } = useCopy({ source: uuids, text: 'UUID 已复制到剪贴板' });
       <div flex-1>
         <c-input-text
           v-model:value="v35Args.namespace"
-          placeholder="命名空间 UUID"
+          :placeholder="en ? 'Namespace UUID' : '命名空间 UUID'"
           label-width="100px"
           label-position="left"
           label=" "
@@ -83,8 +85,8 @@ const { copy } = useCopy({ source: uuids, text: 'UUID 已复制到剪贴板' });
 
       <c-input-text
         v-model:value="v35Args.name"
-        placeholder="名称"
-        label="名称"
+        :placeholder="en ? 'Name' : '名称'"
+        :label="en ? 'Name' : '名称'"
         label-width="100px"
         label-position="left"
         mb-2
@@ -95,7 +97,7 @@ const { copy } = useCopy({ source: uuids, text: 'UUID 已复制到剪贴板' });
       style="text-align: center; font-family: monospace"
       :value="uuids"
       multiline
-      placeholder="生成的 UUID 会显示在这里"
+      :placeholder="en ? 'Generated UUIDs will appear here' : '生成的 UUID 会显示在这里'"
       autosize
       rows="1"
       readonly
@@ -107,10 +109,10 @@ const { copy } = useCopy({ source: uuids, text: 'UUID 已复制到剪贴板' });
 
     <div flex justify-center gap-3>
       <c-button autofocus @click="copy()">
-        复制
+        {{ en ? 'Copy' : '复制' }}
       </c-button>
       <c-button @click="refreshUUIDs">
-        重新生成
+        {{ en ? 'Regenerate' : '重新生成' }}
       </c-button>
     </div>
   </div>
