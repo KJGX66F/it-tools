@@ -1,15 +1,18 @@
 <script setup lang="ts">
 import { useThemeVars } from 'naive-ui';
+import { useRoute } from 'vue-router';
 import FavoriteButton from './FavoriteButton.vue';
 import type { Tool } from '@/tools/tools.types';
 
 const props = defineProps<{ tool: Tool & { category: string } }>();
 const { tool } = toRefs(props);
 const theme = useThemeVars();
+const route = useRoute();
+const linkPath = computed(() => (route.path === '/en' || route.path.startsWith('/en/') ? `/en${tool.value.path}` : tool.value.path));
 </script>
 
 <template>
-  <router-link :to="tool.path" class="decoration-none">
+  <router-link :to="linkPath" class="decoration-none">
     <c-card class="h-full transition transition-duration-0.5s !border-2px !hover:border-primary">
       <div flex items-center justify-between>
         <n-icon class="text-neutral-400 dark:text-neutral-600" size="40" :component="tool.icon" />
