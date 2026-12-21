@@ -10,8 +10,27 @@ import { config } from '@/config';
 
 const toolStore = useToolStore();
 
-useHead({ title: 'IT 工具_免费在线工具不用注册手机电脑都能用' });
-const { t } = useI18n();
+const { t, locale } = useI18n();
+useHead(computed(() => {
+  const isEn = locale.value === 'en';
+  return {
+    title: isEn ? 'IT Tools - Free Online Tools, No Sign-up' : 'IT 工具_免费在线工具不用注册手机电脑都能用',
+    meta: [
+      {
+        name: 'description',
+        content: isEn
+          ? '86 free online tools: Base64 encode/decode, UUID generator, token generator, hash, QR code and more. No sign-up, works on phone and computer.'
+          : 'IT 工具：86 个免费在线工具，Base64编码解码、UUID生成、Token生成、哈希计算、二维码生成等，不用注册，手机电脑都能用。',
+      },
+    ],
+    link: [
+      { rel: 'canonical', href: isEn ? 'https://99688988.xyz/en' : 'https://99688988.xyz/' },
+      { rel: 'alternate', hreflang: 'zh-CN', href: 'https://99688988.xyz/' },
+      { rel: 'alternate', hreflang: 'en', href: 'https://99688988.xyz/en' },
+      { rel: 'alternate', hreflang: 'x-default', href: 'https://99688988.xyz/' },
+    ],
+  };
+}));
 
 const favoriteTools = computed(() => toolStore.favoriteTools);
 
