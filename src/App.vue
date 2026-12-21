@@ -14,10 +14,8 @@ const themeOverrides = computed(() => (styleStore.isDarkTheme ? darkThemeOverrid
 
 const { locale } = useI18n();
 
-syncRef(
-  locale,
-  useStorage('locale', locale),
-);
+const storedLocale = useStorage('locale', locale.value);
+watch(locale, value => (storedLocale.value = value));
 </script>
 
 <template>
