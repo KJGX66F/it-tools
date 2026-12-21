@@ -3,9 +3,9 @@ import { get } from '@vueuse/core';
 import type { Plugin } from 'vue';
 import { createI18n } from 'vue-i18n';
 
-const i18n = createI18n({
+export const i18n = createI18n({
   legacy: false,
-  locale: 'zh',
+  locale: typeof window !== 'undefined' && (window.location.pathname === '/en' || window.location.pathname.startsWith('/en/')) ? 'en' : 'zh',
   messages,
 });
 

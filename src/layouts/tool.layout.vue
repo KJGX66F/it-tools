@@ -8,26 +8,34 @@ import FavoriteButton from '@/components/FavoriteButton.vue';
 import type { Tool } from '@/tools/tools.types';
 
 const route = useRoute();
+const { t } = useI18n();
+
+const isEn = computed<boolean>(() => route.path === '/en' || route.path.startsWith('/en/'));
+const barePath = computed<string>(() => (isEn.value ? route.path.replace(/^\/en/, '') || '/' : route.path));
+const i18nKey = computed<string>(() => barePath.value.trim().replace('/', ''));
+const toolTitle = computed<string>(() => t(`tools.${i18nKey.value}.title`, String(route.meta.name)));
+const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.description`, String(route.meta.description)));
 
 const head = computed<HeadObject>(() => ({
-  title: `${route.meta.name} - IT Tools`,
+  title: isEn.value ? `${toolTitle.value} - IT Tools` : `${toolTitle.value} - IT工具`,
   meta: [
     {
       name: 'description',
-      content: route.meta?.description as string,
+      content: toolDescription.value,
     },
     {
       name: 'keywords',
       content: ((route.meta.keywords ?? []) as string[]).join(','),
     },
   ],
+  link: [
+    { rel: 'canonical', href: `https://99688988.xyz${route.path}` },
+    { rel: 'alternate', hreflang: 'zh-CN', href: `https://99688988.xyz${barePath.value}` },
+    { rel: 'alternate', hreflang: 'en', href: `https://99688988.xyz/en${barePath.value}` },
+    { rel: 'alternate', hreflang: 'x-default', href: `https://99688988.xyz${barePath.value}` },
+  ],
 }));
 useHead(head);
-const { t } = useI18n();
-
-const i18nKey = computed<string>(() => route.path.trim().replace('/', ''));
-const toolTitle = computed<string>(() => t(`tools.${i18nKey.value}.title`, String(route.meta.name)));
-const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.description`, String(route.meta.description)));
 </script>
 
 <template>
@@ -40,7 +48,7 @@ const toolDescription = computed<string>(() => t(`tools.${i18nKey.value}.descrip
           </n-h1>
 
           <div>
-            <FavoriteButton :tool="{ name: route.meta.name, path: route.path } as Tool" />
+            <FavoriteButton :tool="{ name: route.meta.name, path: barePath } as Tool" />
           </div>
         </div>
 

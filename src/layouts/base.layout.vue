@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { NIcon, useThemeVars } from 'naive-ui';
 
-import { RouterLink } from 'vue-router';
+import { RouterLink, useRoute } from 'vue-router';
 import { BrandYoutube, Compass, FileText, Gauge, Heart, Home2, Menu2, Notebook } from '@vicons/tabler';
 
 import { storeToRefs } from 'pinia';
@@ -24,6 +24,11 @@ const { tracker } = useTracker();
 const { t } = useI18n();
 
 const toolStore = useToolStore();
+const route = useRoute();
+const homePath = computed(() => (route.path === '/en' || route.path.startsWith('/en/') ? '/en' : '/'));
+const { locale } = useI18n();
+const en = computed(() => locale.value === 'en');
+const nav = computed(() => en.value ? { ip: 'IP Check', nav: 'Nav', yt: 'YouTube', blog: 'Blog', pdf: 'PDF Tools', brand: 'IT Tools' } : { ip: 'IP检测', nav: '导航站', yt: '科技共享', blog: '博客', pdf: 'PDF工具', brand: 'IT 工具' });
 const { favoriteTools, toolsByCategory } = storeToRefs(toolStore);
 
 const tools = computed<ToolCategory[]>(() => [
@@ -35,11 +40,11 @@ const tools = computed<ToolCategory[]>(() => [
 <template>
   <MenuLayout class="menu-layout" :class="{ isSmallScreen: styleStore.isSmallScreen }">
     <template #sider>
-      <RouterLink to="/" class="hero-wrapper">
+      <RouterLink :to="homePath" class="hero-wrapper">
         <HeroGradient class="gradient" />
         <div class="text-wrapper">
           <div class="title">
-            IT 工具
+            {{ nav.brand }}
           </div>
           <div class="divider" />
           <div class="subtitle">
@@ -57,11 +62,11 @@ const tools = computed<ToolCategory[]>(() => [
           </div>
 
           <nav class="project-links-mobile">
-            <a href="https://ip-go.com" target="_blank" rel="noopener"><NIcon size="24" :component="Gauge" /><span>IP检测</span></a>
-            <a href="https://kjgx.168668520.xyz" target="_blank" rel="noopener"><NIcon size="24" :component="Compass" /><span>导航站</span></a>
-            <a href="https://www.youtube.com/@kejigongxiang" target="_blank" rel="noopener"><NIcon size="24" :component="BrandYoutube" /><span>科技共享</span></a>
-            <a href="https://kjgx668.blogspot.com" target="_blank" rel="noopener"><NIcon size="24" :component="Notebook" /><span>博客</span></a>
-            <a href="https://pdf.99688988.xyz/zh/" target="_blank" rel="noopener"><NIcon size="24" :component="FileText" /><span>PDF工具</span></a>
+            <a href="https://ip-go.com" target="_blank" rel="noopener"><NIcon size="24" :component="Gauge" /><span>{{ nav.ip }}</span></a>
+            <a href="https://kjgx.168668520.xyz" target="_blank" rel="noopener"><NIcon size="24" :component="Compass" /><span>{{ nav.nav }}</span></a>
+            <a href="https://www.youtube.com/@kejigongxiang" target="_blank" rel="noopener"><NIcon size="24" :component="BrandYoutube" /><span>{{ nav.yt }}</span></a>
+            <a href="https://kjgx668.blogspot.com" target="_blank" rel="noopener"><NIcon size="24" :component="Notebook" /><span>{{ nav.blog }}</span></a>
+            <a :href="en ? 'https://pdf.99688988.xyz/en/' : 'https://pdf.99688988.xyz/zh/'" target="_blank" rel="noopener"><NIcon size="24" :component="FileText" /><span>{{ nav.pdf }}</span></a>
           </nav>
         </div>
 
@@ -69,7 +74,7 @@ const tools = computed<ToolCategory[]>(() => [
 
         <div class="footer">
           <div>
-            IT 工具
+            {{ nav.brand }}
 
             <c-link target="_blank" rel="noopener" :href="`https://github.com/KJGX66F/it-tools`">
               v{{ version }}
@@ -109,7 +114,7 @@ const tools = computed<ToolCategory[]>(() => [
         </c-button>
 
         <c-tooltip :tooltip="$t('home.home')" position="bottom">
-          <c-button to="/" circle variant="text" :aria-label="$t('home.home')">
+          <c-button :to="homePath" circle variant="text" :aria-label="$t('home.home')">
             <NIcon size="25" :component="Home2" />
           </c-button>
         </c-tooltip>
@@ -125,20 +130,20 @@ const tools = computed<ToolCategory[]>(() => [
         </div>
 
         <nav v-if="!styleStore.isSmallScreen" class="project-links">
-          <c-tooltip tooltip="IP检测" position="bottom">
-            <a href="https://ip-go.com" target="_blank" rel="noopener" aria-label="IP检测"><NIcon size="25" :component="Gauge" /></a>
+          <c-tooltip :tooltip="nav.ip" position="bottom">
+            <a href="https://ip-go.com" target="_blank" rel="noopener" :aria-label="nav.ip"><NIcon size="25" :component="Gauge" /></a>
           </c-tooltip>
-          <c-tooltip tooltip="导航站" position="bottom">
-            <a href="https://kjgx.168668520.xyz" target="_blank" rel="noopener" aria-label="导航站"><NIcon size="25" :component="Compass" /></a>
+          <c-tooltip :tooltip="nav.nav" position="bottom">
+            <a href="https://kjgx.168668520.xyz" target="_blank" rel="noopener" :aria-label="nav.nav"><NIcon size="25" :component="Compass" /></a>
           </c-tooltip>
-          <c-tooltip tooltip="科技共享" position="bottom">
-            <a href="https://www.youtube.com/@kejigongxiang" target="_blank" rel="noopener" aria-label="科技共享"><NIcon size="25" :component="BrandYoutube" /></a>
+          <c-tooltip :tooltip="nav.yt" position="bottom">
+            <a href="https://www.youtube.com/@kejigongxiang" target="_blank" rel="noopener" :aria-label="nav.yt"><NIcon size="25" :component="BrandYoutube" /></a>
           </c-tooltip>
-          <c-tooltip tooltip="博客" position="bottom">
-            <a href="https://kjgx668.blogspot.com" target="_blank" rel="noopener" aria-label="博客"><NIcon size="25" :component="Notebook" /></a>
+          <c-tooltip :tooltip="nav.blog" position="bottom">
+            <a href="https://kjgx668.blogspot.com" target="_blank" rel="noopener" :aria-label="nav.blog"><NIcon size="25" :component="Notebook" /></a>
           </c-tooltip>
-          <c-tooltip tooltip="PDF工具" position="bottom">
-            <a href="https://pdf.99688988.xyz/zh/" target="_blank" rel="noopener" aria-label="PDF工具"><NIcon size="25" :component="FileText" /></a>
+          <c-tooltip :tooltip="nav.pdf" position="bottom">
+            <a :href="en ? 'https://pdf.99688988.xyz/en/' : 'https://pdf.99688988.xyz/zh/'" target="_blank" rel="noopener" :aria-label="nav.pdf"><NIcon size="25" :component="FileText" /></a>
           </c-tooltip>
         </nav>
 

@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { QRCodeErrorCorrectionLevel } from 'qrcode';
+const { locale } = useI18n();
+const en = computed(() => locale.value === 'en');
 import { useQRCode } from './useQRCode';
 import { useDownloadFileFromBase64 } from '@/composable/downloadBase64';
 
@@ -32,23 +34,23 @@ const { download } = useDownloadFileFromBase64({ source: qrcode, filename: 'qr-c
           label-position="left"
           label-width="130px"
           label-align="right"
-          label="内容："
+          :label="en ? 'Content:' : '内容：'"
           multiline
           rows="1"
           autosize
-          placeholder="输入网址或文本…"
+          :placeholder="en ? 'Enter a URL or text…' : '输入网址或文本…'"
           mb-6
         />
         <n-form label-width="130" label-placement="left">
-          <n-form-item label="前景色：">
+          <n-form-item :label="en ? 'Foreground:' : '前景色：'">
             <n-color-picker v-model:value="foreground" :modes="['hex']" />
           </n-form-item>
-          <n-form-item label="背景色：">
+          <n-form-item :label="en ? 'Background:' : '背景色：'">
             <n-color-picker v-model:value="background" :modes="['hex']" />
           </n-form-item>
           <c-select
             v-model:value="errorCorrectionLevel"
-            label="纠错等级："
+            :label="en ? 'Error correction:' : '纠错等级：'"
             label-position="left"
             label-width="130px"
             label-align="right"
@@ -60,7 +62,7 @@ const { download } = useDownloadFileFromBase64({ source: qrcode, filename: 'qr-c
         <div flex flex-col items-center gap-3>
           <n-image :src="qrcode" width="200" />
           <c-button @click="download">
-            下载二维码图片
+            {{ en ? 'Download QR code' : '下载二维码图片' }}
           </c-button>
         </div>
       </n-gi>

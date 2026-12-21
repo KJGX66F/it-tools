@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import type { lib } from 'crypto-js';
+const { locale } = useI18n();
+const en = computed(() => locale.value === 'en');
 import { MD5, RIPEMD160, SHA1, SHA224, SHA256, SHA3, SHA384, SHA512, enc } from 'crypto-js';
 
 import InputCopyable from '../../components/InputCopyable.vue';
@@ -37,29 +39,29 @@ const hashText = (algo: AlgoNames, value: string) => formatWithEncoding(algos[al
 <template>
   <div>
     <c-card>
-      <c-input-text v-model:value="clearText" multiline raw-text placeholder="输入要计算哈希的文本…" rows="3" autosize autofocus label="要计算哈希的文本：" />
+      <c-input-text v-model:value="clearText" multiline raw-text :placeholder="en ? 'Enter text to hash…' : '输入要计算哈希的文本…'" rows="3" autosize autofocus :label="en ? 'Text to hash:' : '要计算哈希的文本：'" />
 
       <n-divider />
 
       <c-select
         v-model:value="encoding"
         mb-4
-        label="输出编码"
+        :label="en ? 'Output encoding' : '输出编码'"
         :options="[
           {
-            label: '二进制（2 进制）',
+            label: locale.value === 'en' ? 'Binary (base 2)' : '二进制（2 进制）',
             value: 'Bin',
           },
           {
-            label: '十六进制（16 进制）',
+            label: locale.value === 'en' ? 'Hexadecimal (base 16)' : '十六进制（16 进制）',
             value: 'Hex',
           },
           {
-            label: 'Base64（64 进制）',
+            label: locale.value === 'en' ? 'Base64 (base 64)' : 'Base64（64 进制）',
             value: 'Base64',
           },
           {
-            label: 'Base64url（URL 安全字符）',
+            label: locale.value === 'en' ? 'Base64url (URL-safe)' : 'Base64url（URL 安全字符）',
             value: 'Base64url',
           },
         ]"

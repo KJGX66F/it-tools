@@ -10,8 +10,27 @@ import { config } from '@/config';
 
 const toolStore = useToolStore();
 
-useHead({ title: 'IT 工具_免费在线工具不用注册手机电脑都能用' });
-const { t } = useI18n();
+const { t, locale } = useI18n();
+useHead(computed(() => {
+  const isEn = locale.value === 'en';
+  return {
+    title: isEn ? 'IT Tools - Free Online Tools, No Sign-up' : 'IT 工具_免费在线工具不用注册手机电脑都能用',
+    meta: [
+      {
+        name: 'description',
+        content: isEn
+          ? '86 free online tools: Base64 encode/decode, UUID generator, token generator, hash, QR code and more. No sign-up, works on phone and computer.'
+          : 'IT 工具：86 个免费在线工具，Base64编码解码、UUID生成、Token生成、哈希计算、二维码生成等，不用注册，手机电脑都能用。',
+      },
+    ],
+    link: [
+      { rel: 'canonical', href: isEn ? 'https://99688988.xyz/en' : 'https://99688988.xyz/' },
+      { rel: 'alternate', hreflang: 'zh-CN', href: 'https://99688988.xyz/' },
+      { rel: 'alternate', hreflang: 'en', href: 'https://99688988.xyz/en' },
+      { rel: 'alternate', hreflang: 'x-default', href: 'https://99688988.xyz/' },
+    ],
+  };
+}));
 
 const favoriteTools = computed(() => toolStore.favoriteTools);
 
@@ -19,7 +38,7 @@ const favoriteTools = computed(() => toolStore.favoriteTools);
 const allToolsWithPdf = computed(() => {
   const tools = [...toolStore.tools];
   const index = tools.findIndex(tool => tool.path === '/pdf-signature-checker');
-  const pdfCard = { externalPdf: true as const, name: 'PDF工具' };
+  const pdfCard = { externalPdf: true as const, name: 'PDF' };
   if (index >= 0) {
     tools.splice(index + 1, 0, pdfCard as never);
   }
@@ -97,7 +116,7 @@ function onUpdateFavoriteTools() {
         <template v-for="tool in allToolsWithPdf" :key="tool.name">
           <a
             v-if="'externalPdf' in tool"
-            href="https://pdf.99688988.xyz/zh/"
+            :href="locale === 'en' ? 'https://pdf.99688988.xyz/en/' : 'https://pdf.99688988.xyz/zh/'"
             target="_blank"
             rel="noopener"
             class="decoration-none"
@@ -114,7 +133,7 @@ function onUpdateFavoriteTools() {
                 PDF工具
               </div>
               <div class="line-clamp-2 text-neutral-500 dark:text-neutral-400">
-                合并、拆分、压缩、转换 95+ PDF 工具，文件在浏览器本地处理、不上传
+                {{ locale === 'en' ? 'Merge, split, compress and convert 132+ PDF tools, processed locally in your browser' : '合并、拆分、压缩、转换 132+ PDF 工具，文件在浏览器本地处理、不上传' }}
               </div>
             </c-card>
           </a>
