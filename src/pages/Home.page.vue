@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { IconDragDrop, IconHeart } from '@tabler/icons-vue';
+import { IconDragDrop, IconExternalLink, IconFileTypePdf, IconHeart } from '@tabler/icons-vue';
 import { useHead } from '@vueuse/head';
 import { computed } from 'vue';
 import Draggable from 'vuedraggable';
@@ -14,6 +14,20 @@ useHead({ title: 'IT 工具_免费在线工具不用注册手机电脑都能用'
 const { t } = useI18n();
 
 const favoriteTools = computed(() => toolStore.favoriteTools);
+
+// External PDF工具 card, inserted right after the PDF signature checker in the all-tools grid.
+const allToolsWithPdf = computed(() => {
+  const tools = [...toolStore.tools];
+  const index = tools.findIndex(tool => tool.path === '/pdf-signature-checker');
+  const pdfCard = { externalPdf: true as const, name: 'PDF工具' };
+  if (index >= 0) {
+    tools.splice(index + 1, 0, pdfCard as never);
+  }
+  else {
+    tools.unshift(pdfCard as never);
+  }
+  return tools as Array<(typeof tools)[number] | typeof pdfCard>;
+});
 
 // Update favorite tools order when drag is finished
 function onUpdateFavoriteTools() {
@@ -80,7 +94,32 @@ function onUpdateFavoriteTools() {
         {{ $t('home.categories.allTools') }}
       </h3>
       <div class="grid grid-cols-1 gap-12px lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 xl:grid-cols-4">
-        <ToolCard v-for="tool in toolStore.tools" :key="tool.name" :tool="tool" />
+        <template v-for="tool in allToolsWithPdf" :key="tool.name">
+          <a
+            v-if="'externalPdf' in tool"
+            href="https://pdf.99688988.xyz/zh/"
+            target="_blank"
+            rel="noopener"
+            class="decoration-none"
+          >
+            <c-card class="h-full transition transition-duration-0.5s !border-2px !hover:border-primary">
+              <div flex items-center justify-between>
+                <n-icon class="text-neutral-400 dark:text-neutral-600" size="40" :component="IconFileTypePdf" />
+                <div class="flex items-center gap-4px rounded-full bg-neutral-100 px-8px py-3px text-xs text-neutral-500 dark:bg-neutral-800 dark:text-neutral-400">
+                  外链
+                  <n-icon :component="IconExternalLink" size="14" />
+                </div>
+              </div>
+              <div class="truncat my-5px text-lg text-black dark:text-white">
+                PDF工具
+              </div>
+              <div class="line-clamp-2 text-neutral-500 dark:text-neutral-400">
+                合并、拆分、压缩、转换 95+ PDF 工具，文件在浏览器本地处理、不上传
+              </div>
+            </c-card>
+          </a>
+          <ToolCard v-else :tool="tool" />
+        </template>
       </div>
     </div>
   </div>

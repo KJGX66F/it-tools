@@ -2,7 +2,7 @@
 import { NIcon, useThemeVars } from 'naive-ui';
 
 import { RouterLink } from 'vue-router';
-import { BrandYoutube, Compass, Gauge, Heart, Home2, Menu2, Notebook } from '@vicons/tabler';
+import { BrandYoutube, Compass, FileText, Gauge, Heart, Home2, Menu2, Notebook } from '@vicons/tabler';
 
 import { storeToRefs } from 'pinia';
 import HeroGradient from '../assets/hero-gradient.svg?component';
@@ -61,6 +61,7 @@ const tools = computed<ToolCategory[]>(() => [
             <a href="https://kjgx.168668520.xyz" target="_blank" rel="noopener"><NIcon size="24" :component="Compass" /><span>导航站</span></a>
             <a href="https://www.youtube.com/@kejigongxiang" target="_blank" rel="noopener"><NIcon size="24" :component="BrandYoutube" /><span>科技共享</span></a>
             <a href="https://kjgx668.blogspot.com" target="_blank" rel="noopener"><NIcon size="24" :component="Notebook" /><span>博客</span></a>
+            <a href="https://pdf.99688988.xyz/zh/" target="_blank" rel="noopener"><NIcon size="24" :component="FileText" /><span>PDF工具</span></a>
           </nav>
         </div>
 
@@ -135,6 +136,9 @@ const tools = computed<ToolCategory[]>(() => [
           </c-tooltip>
           <c-tooltip tooltip="博客" position="bottom">
             <a href="https://kjgx668.blogspot.com" target="_blank" rel="noopener" aria-label="博客"><NIcon size="25" :component="Notebook" /></a>
+          </c-tooltip>
+          <c-tooltip tooltip="PDF工具" position="bottom">
+            <a href="https://pdf.99688988.xyz/zh/" target="_blank" rel="noopener" aria-label="PDF工具"><NIcon size="25" :component="FileText" /></a>
           </c-tooltip>
         </nav>
 
@@ -272,7 +276,8 @@ const tools = computed<ToolCategory[]>(() => [
 .project-links-mobile {
   display: flex;
   justify-content: center;
-  gap: 22px;
+  gap: 14px;
+  flex-wrap: wrap;
   padding: 10px 0 4px;
 }
 .project-links-mobile a {
